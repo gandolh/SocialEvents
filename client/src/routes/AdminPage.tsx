@@ -52,7 +52,6 @@ export function AdminPage() {
 
   return (
     <div className="flex flex-1 flex-col gap-3 md:flex-row md:items-start">
-      {/* Departments */}
       <section aria-label="Departments" className={cn(island, "flex shrink-0 flex-col md:w-80")}>
         <h1 className="mb-3 font-display text-dialog font-medium text-on-surface">Departments</h1>
         <div className="space-y-1">
@@ -117,7 +116,6 @@ export function AdminPage() {
         </div>
       </section>
 
-      {/* Members */}
       <section aria-label="Members" className={cn(island, "flex flex-1 flex-col")}>
         <h2 className="mb-3 font-display text-dialog font-medium text-on-surface">
           {selected ? `${selected.name} — Members` : "Members"}

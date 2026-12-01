@@ -22,7 +22,7 @@ describe("weather (mock mode)", () => {
 
   it("caches by rounded coordinates", async () => {
     const a = await weather.get(45.7, 21.2);
-    const b = await weather.get(45.701, 21.201); // same 2dp bucket
+    const b = await weather.get(45.701, 21.201);
     expect(a.description).toBe(b.description);
   });
 });

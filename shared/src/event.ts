@@ -9,7 +9,6 @@ export const locationSchema = z.object({
 });
 export type EventLocation = z.infer<typeof locationSchema>;
 
-/** An attendee as returned within an event (joined with user basics). */
 export const attendeeSchema = z.object({
   userId: idSchema,
   name: z.string(),
@@ -18,14 +17,12 @@ export const attendeeSchema = z.object({
 });
 export type Attendee = z.infer<typeof attendeeSchema>;
 
-/** Aggregate rating (avg + count), computed on read. */
 export const ratingAggregateSchema = z.object({
   average: z.number(),
   count: z.number().int(),
 });
 export type RatingAggregate = z.infer<typeof ratingAggregateSchema>;
 
-/** Event as returned in list views (no attendee detail). */
 export const eventSummarySchema = z.object({
   id: idSchema,
   name: z.string(),
@@ -40,7 +37,6 @@ export const eventSummarySchema = z.object({
 });
 export type EventSummary = z.infer<typeof eventSummarySchema>;
 
-/** Full event detail. */
 export const eventDetailSchema = eventSummarySchema.extend({
   attendees: z.array(attendeeSchema),
   rating: ratingAggregateSchema,
@@ -69,7 +65,6 @@ export const updateEventSchema = z.object({
 });
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
 
-/** Query filters for GET /events. */
 export const eventQuerySchema = z.object({
   from: isoDateTimeSchema.optional(),
   to: isoDateTimeSchema.optional(),
@@ -85,10 +80,8 @@ export const rsvpSchema = z.object({
 });
 export type RsvpInput = z.infer<typeof rsvpSchema>;
 
-/** `GET /api/events`. */
 export const eventListResponseSchema = z.object({ events: z.array(eventSummarySchema) });
 export type EventListResponse = z.infer<typeof eventListResponseSchema>;
 
-/** `GET`, `POST` and `PATCH` on one event. */
 export const eventResponseSchema = z.object({ event: eventDetailSchema });
 export type EventResponse = z.infer<typeof eventResponseSchema>;

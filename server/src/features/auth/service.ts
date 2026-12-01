@@ -5,7 +5,6 @@ import { conflict, unauthorized } from "../../lib/http-error.js";
 import type { Mailer } from "../notifications/index.js";
 import type { UsersStore } from "../users/index.js";
 
-/** Registering and signing in. Neither knows about HTTP: the routes start the session. */
 export function createAuthService({ users, mailer }: { users: UsersStore; mailer: Mailer }) {
   return {
     async register(input: RegisterInput): Promise<User> {
@@ -33,9 +32,7 @@ export function createAuthService({ users, mailer }: { users: UsersStore; mailer
 
     async login(input: LoginInput): Promise<User> {
       const record = users.findByEmailWithHash(input.email);
-      // Generic error on both branches — don't reveal whether the email exists.
       if (!record) {
-        // Run a hash comparison anyway to limit timing differences.
         await verifyPassword(input.password, "$2b$12$" + "x".repeat(53));
         throw unauthorized();
       }

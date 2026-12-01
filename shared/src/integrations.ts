@@ -3,7 +3,6 @@ import { z } from "zod";
 export const weatherSchema = z.object({
   description: z.string(),
   icon: z.string(),
-  /** True when served by the mock implementation (no API key configured). */
   mock: z.boolean(),
 });
 export type Weather = z.infer<typeof weatherSchema>;

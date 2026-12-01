@@ -1,10 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, open, SIZES, test } from "../fixtures.js";
 
-/**
- * Tabs through the page and returns every focused element that never shows a ring (a 2 px solid outline). A date
- * field takes one press per segment, so the presses on one element count as one: it needs the ring on some of them.
- */
 async function ringless(page: Page, presses: number): Promise<string[]> {
   const bad: string[] = [];
   let last = { key: "", label: "", ring: false };

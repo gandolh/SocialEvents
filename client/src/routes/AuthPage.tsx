@@ -21,7 +21,6 @@ export function AuthPage() {
       } else {
         await register.mutateAsync({ name, email, password });
       }
-      // Router redirects via the authenticated guard once `me` is populated.
     } catch (e2) {
       const status = (e2 as { status?: number }).status;
       setErr(

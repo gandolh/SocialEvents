@@ -2,7 +2,6 @@ import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { IoChevronDown } from "react-icons/io5";
 import { cn } from "../../lib/cn.js";
 
-/** An opaque field: a 1 px `outline` edge, 44 px tall (48 px at 16 px on a phone, so it never zooms). */
 const base =
   "h-11 w-full min-w-0 rounded-md border border-outline bg-surface-bright px-3 text-body text-on-surface " +
   "placeholder:text-on-surface-variant outline-none focus-visible:aero-focus max-md:h-12 max-md:text-list";

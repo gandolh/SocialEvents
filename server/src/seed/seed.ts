@@ -118,7 +118,6 @@ async function seed(): Promise<void> {
     notificationsRepo.createMany(e.attendees, `You were invited to "${created.name}"`);
   }
 
-  // A couple of ratings.
   const allEvents = eventsRepo.list();
   if (allEvents[0]) {
     ratings.event.set(allEvents[0].id, dana.id, 5);

@@ -6,7 +6,6 @@ const views = [
   { to: "/calendar/day", label: "Day" },
 ] as const;
 
-/** Month | Day: a segmented pair of router links. The chosen one is a surface pill, never the solid fill. */
 export function ViewSwitch({ day, className }: { day: boolean; className?: string }) {
   return (
     <nav

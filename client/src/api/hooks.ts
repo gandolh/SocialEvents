@@ -15,7 +15,6 @@ import type {
 } from "@socialevents/shared";
 import { api } from "./client.js";
 
-// --- Auth ---
 export function useMe() {
   return useQuery({
     queryKey: ["me"],
@@ -58,7 +57,6 @@ export function useLogout() {
   });
 }
 
-// --- Users / Departments ---
 export function useUsers(departmentId?: string) {
   return useQuery({
     queryKey: ["users", departmentId ?? "all"],
@@ -119,7 +117,6 @@ export function useChangePassword() {
   });
 }
 
-// --- Events ---
 function eventQueryString(q: EventQuery): string {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(q)) {
@@ -169,7 +166,6 @@ export function useRsvp() {
   });
 }
 
-// --- Ratings ---
 export function useSetEventRating() {
   const qc = useQueryClient();
   return useMutation({
@@ -200,7 +196,6 @@ export function useSetHostRating() {
   });
 }
 
-// --- Notifications ---
 export function useNotifications() {
   return useQuery({
     queryKey: ["notifications"],
@@ -225,7 +220,6 @@ export function useDeleteNotification() {
   });
 }
 
-// --- Weather ---
 export function useWeather(lat: number | null, lng: number | null) {
   return useQuery({
     queryKey: ["weather", lat, lng],

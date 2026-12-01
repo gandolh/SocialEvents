@@ -8,7 +8,6 @@ interface CheckboxProps extends Omit<ComponentProps<typeof BaseCheckbox.Root>, "
   className?: string;
 }
 
-/** A tick box with its label. A label around it makes the whole row the click target. */
 export function Checkbox({ label, className, ...props }: CheckboxProps) {
   return (
     <label className={cn("flex min-h-10 cursor-pointer items-center gap-3 text-body max-md:min-h-12", className)}>

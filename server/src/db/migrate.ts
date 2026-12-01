@@ -7,7 +7,6 @@ import { openDb, type Db } from "./connection.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MIGRATIONS_DIR = path.join(__dirname, "migrations");
 
-/** Apply all pending migrations (forward-only) in filename order. */
 export function runMigrations(db: Db): string[] {
   db.exec(
     `CREATE TABLE IF NOT EXISTS schema_migrations (
@@ -41,7 +40,6 @@ export function runMigrations(db: Db): string[] {
   return newlyApplied;
 }
 
-// CLI entry: `tsx src/db/migrate.ts`
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 if (isMain) {
   loadEnvFile();

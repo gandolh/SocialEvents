@@ -4,13 +4,11 @@ import { cn } from "../../lib/cn.js";
 import { panel } from "./looks.js";
 
 interface MenuProps {
-  /** The element that opens it, passed through `render` so a button never nests in a button. */
   trigger: ReactElement;
   children: ReactNode;
   className?: string;
 }
 
-/** A menu of actions behind a button, opening below it and aligned to its right edge. */
 export function Menu({ trigger, children, className }: MenuProps) {
   return (
     <BaseMenu.Root>

@@ -17,7 +17,6 @@ import type { UsersStore } from "../users/index.js";
 import { createEventService } from "./service.js";
 import type { EventsStore } from "./store.js";
 
-/** What this feature takes from the app's context. */
 export interface EventsOptions {
   events: EventsStore;
   departments: DepartmentsStore;
@@ -31,7 +30,6 @@ export const eventRoutes: FastifyPluginAsyncZod<EventsOptions> = async (app, opt
   const { events, auth } = options;
   const service = createEventService(options);
 
-  // Every route here needs a session, checked before the request is validated.
   app.addHook("preValidation", auth.requireAuth);
 
   app.get(
@@ -82,7 +80,6 @@ export const eventRoutes: FastifyPluginAsyncZod<EventsOptions> = async (app, opt
     },
   );
 
-  // --- RSVP ---
   app.put(
     "/api/events/:id/rsvp",
     { schema: { params: idParamsSchema, body: rsvpSchema, response: { 200: rsvpSchema } } },

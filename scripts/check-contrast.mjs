@@ -1,9 +1,3 @@
-// Contrast of the token pairs in client/src/styles/index.css, in both themes.
-// Reads the light values from the @theme block and the dark ones from the [data-theme="dark"] block,
-// and follows a var(--color-x) alias. Text needs 4.5:1; an icon, a control's edge, a date bar and the
-// focus ring need 3:1. A bar (the glass top bar, the phone bottom bar, a dialog's title bar) and a
-// gloss button are gradients: a pair on one is checked at both of its stops, and the worse one counts.
-// Exits 1 when a pair is under its minimum.
 import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../client/src/styles/index.css", import.meta.url), "utf8");
@@ -25,7 +19,6 @@ function tokens(body) {
 const light = tokens(block("@theme"));
 const dark = { ...light, ...tokens(block(':root[data-theme="dark"]')) };
 
-/** "#rrggbb", "#rgb" or "rgb(r g b / a)" to [r, g, b, a]. A var(--color-x) alias is looked up in `theme`. */
 function parse(value, theme) {
   const alias = /^var\(--([a-z0-9-]+)\)$/.exec(value);
   if (alias) return parse(theme[alias[1]], theme);
@@ -39,7 +32,6 @@ function parse(value, theme) {
   throw new Error(`cannot read the colour "${value}"`);
 }
 
-/** Lays colours over one another, the first being opaque. */
 function composite(...layers) {
   let [r, g, b] = layers[0];
   for (const [lr, lg, lb, la] of layers.slice(1)) {
@@ -63,7 +55,6 @@ function ratio(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Each pair: a label, the foreground token, the background token (a "|" joins a gradient's stops), the minimum. */
 const TEXT = 4.5;
 const EDGE = 3;
 const BAR = "glass-from|glass-to";

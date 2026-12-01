@@ -4,7 +4,6 @@ import { router } from "./router.js";
 import { AuthPage } from "./routes/AuthPage.js";
 import { Skeleton } from "./components/ui/index.js";
 
-/** The screen while the session loads: the bar's wordmark over a still island, no spinner. */
 function SessionLoading() {
   return (
     <div className="flex min-h-dvh flex-col bg-background" role="status" aria-label="Loading">

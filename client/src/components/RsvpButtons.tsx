@@ -3,11 +3,6 @@ import { useRsvp } from "../api/hooks.js";
 import { cn } from "../lib/cn.js";
 import { Button } from "./ui/index.js";
 
-/**
- * Join and Can't make it, for an invited person: the ticket's answers and the dialog's footer. They go through
- * the existing RSVP call and stay disabled while it runs. Join is the one gloss button; once accepted it reads
- * "Attending ✓" on an outlined surface, and a declined answer outlines Can't make it in the accent.
- */
 export function RsvpButtons({
   eventId,
   status,

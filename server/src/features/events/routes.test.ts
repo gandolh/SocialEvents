@@ -51,7 +51,6 @@ describe("event ownership", () => {
     expect(created.statusCode).toBe(201);
     const eventId = created.json().event.id;
 
-    // other user cannot delete
     const forbidden = await app.inject({
       method: "DELETE",
       url: `/api/events/${eventId}`,
@@ -59,7 +58,6 @@ describe("event ownership", () => {
     });
     expect(forbidden.statusCode).toBe(403);
 
-    // host can delete
     const ok = await app.inject({
       method: "DELETE",
       url: `/api/events/${eventId}`,
@@ -71,7 +69,6 @@ describe("event ownership", () => {
   it("admin can delete another user's event", async () => {
     const host = await registerUser("Host", "host@x.com");
     await registerUser("Admin", "admin@x.com");
-    // promote to admin directly in the DB, then re-login to refresh the JWT role.
     db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run("admin@x.com");
     const relog = await app.inject({
       method: "POST",

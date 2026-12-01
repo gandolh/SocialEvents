@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Build, seed a throwaway DB, and start the SocialEvents server for UI testing.
-# Usage: bash playwright/scripts/start-test-server.sh [PORT]
-# Serves API + built client on one origin. Mock integrations (no keys needed).
 set -euo pipefail
 
 PORT="${1:-3009}"
@@ -9,7 +6,6 @@ DB="./data/pwtest.sqlite"
 export DATABASE_PATH="$DB"
 export JWT_SECRET="pwtest-secret-pwtest-secret-1234"
 export PORT
-# No outside calls, and a trusted X-Forwarded-For so `npm run e2e` stays under the session route's 20-a-minute limit.
 export WEATHER_API_KEY= SMTP_HOST= TRUST_PROXY=true
 
 cd "$(dirname "$0")/../.."

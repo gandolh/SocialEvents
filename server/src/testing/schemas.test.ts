@@ -11,9 +11,6 @@ import { userRoutes } from "../features/users/index.js";
 import type { Auth } from "../plugins/auth/index.js";
 import { errors } from "../plugins/errors.js";
 
-// Each route runs here over a fake store that returns MORE than the route's response schema allows, to prove the
-// schema strips the extra field, and over one that returns LESS, to prove a bad reply is a 500 with no detail.
-
 const T = "2026-01-01T00:00:00.000Z";
 const ID = "00000000-0000-4000-8000-000000000001";
 const LEAK = "do-not-send";
@@ -54,7 +51,6 @@ const summary = {
 const detail = { ...summary, attendees: [], rating: { average: 0, count: 0 } };
 const rating = { aggregate: { average: 0, count: 0 }, myRating: null };
 
-/** A bare app: the compilers, the error handler, and one feature over fakes. */
 async function appWith(register: (app: FastifyInstance) => PromiseLike<unknown>): Promise<FastifyInstance> {
   const app = Fastify();
   app.setValidatorCompiler(validatorCompiler);
@@ -64,7 +60,6 @@ async function appWith(register: (app: FastifyInstance) => PromiseLike<unknown>)
   return app;
 }
 
-/** A stand-in for a store: only the methods a route calls exist. `never` fits every parameter type. */
 function fake(value: unknown): never {
   return value as never;
 }

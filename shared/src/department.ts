@@ -13,10 +13,8 @@ export const createDepartmentSchema = z.object({
 });
 export type CreateDepartmentInput = z.infer<typeof createDepartmentSchema>;
 
-/** `GET /api/departments`. */
 export const departmentListResponseSchema = z.object({ departments: z.array(departmentSchema) });
 export type DepartmentListResponse = z.infer<typeof departmentListResponseSchema>;
 
-/** `POST /api/departments`. */
 export const departmentResponseSchema = z.object({ department: departmentSchema });
 export type DepartmentResponse = z.infer<typeof departmentResponseSchema>;

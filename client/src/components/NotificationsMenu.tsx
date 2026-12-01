@@ -4,7 +4,6 @@ import { formatDateTime } from "../lib/utils.js";
 import { IoNotificationsOutline, IoTrashOutline } from "react-icons/io5";
 import { Popover } from "./ui/Popover.js";
 
-/** The bell button and its panel of notifications. */
 export function NotificationsMenu() {
   const { data: notifications = [] } = useNotifications();
   const mark = useMarkNotification();

@@ -13,7 +13,6 @@ import { notFound, unauthorized } from "../../lib/http-error.js";
 import { currentUser, hashPassword, verifyPassword, type Auth } from "../../plugins/auth/index.js";
 import type { UsersStore } from "./store.js";
 
-/** What this feature takes from the app's context. */
 export interface UsersOptions {
   users: UsersStore;
   auth: Auth;
@@ -62,7 +61,6 @@ export const userRoutes: FastifyPluginAsyncZod<UsersOptions> = async (app, { use
     },
   );
 
-  // :id routes after /me to avoid shadowing.
   app.get(
     "/api/users/:id",
     { preValidation: requireAuth, schema: { params: idParamsSchema, response: { 200: authResponseSchema } } },

@@ -9,8 +9,6 @@ export interface MapMarker {
 
 const MAPS_KEY = import.meta.env.VITE_MAPS_BROWSER_KEY as string | undefined;
 
-/** Map component. Renders a live Google map iframe when a browser key is set;
- *  otherwise a non-interactive fallback with coordinates. */
 export function MapView({ markers, height = "100%" }: { markers: MapMarker[]; height?: string }) {
   if (!MAPS_KEY) {
     return (

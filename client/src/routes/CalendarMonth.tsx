@@ -18,7 +18,6 @@ import {
 import { cn } from "../lib/cn.js";
 import { categoryChipClasses, formatTime } from "../lib/utils.js";
 
-/** The bar colour of a category: the date bars on a phone's grid and under it. */
 function barClass(category: string): string {
   switch (category) {
     case "Game night":

@@ -23,9 +23,7 @@ function assertCanMutate(actor: Actor, hostId: string): void {
   if (actor.role !== "admin" && actor.id !== hostId) throw forbidden();
 }
 
-/** Creating, changing and deleting events, with the invites that go with them. */
 export function createEventService({ events, departments, users, notifications, mailer }: EventServiceDeps) {
-  /** Expand explicit user ids + department member ids into a unique set. */
   function resolveAttendees(userIds: string[], departmentIds: string[]): string[] {
     const fromDepts = departments.memberIds(departmentIds);
     return [...new Set([...userIds, ...fromDepts])];
@@ -38,7 +36,7 @@ export function createEventService({ events, departments, users, notifications, 
 
       const attendeeIds = resolveAttendees(input.attendeeUserIds, input.attendeeDepartmentIds).filter(
         (id) => id !== actor.id,
-      ); // host isn't an attendee of their own event
+      );
 
       const event = events.create({
         name: input.name,
@@ -50,7 +48,6 @@ export function createEventService({ events, departments, users, notifications, 
         attendeeUserIds: attendeeIds,
       });
 
-      // In-app notifications + email invites (fire-and-forget for email).
       if (attendeeIds.length > 0) {
         notifications.createMany(attendeeIds, `You were invited to "${event.name}"`);
         for (const uid of attendeeIds) {

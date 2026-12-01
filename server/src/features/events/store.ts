@@ -148,7 +148,6 @@ export function createEventsStore(db: Db) {
       }));
     },
 
-    /** Duplicate guard: same host + name + time + location label. */
     findDuplicate(hostId: string, name: string, startsAt: string, locationLabel: string): string | null {
       const row = db
         .prepare(
@@ -188,7 +187,6 @@ export function createEventsStore(db: Db) {
       return detail;
     },
 
-    /** Replace the attendee set, preserving existing RSVP statuses. */
     setAttendees(eventId: string, userIds: string[]): void {
       const unique = [...new Set(userIds)];
       const tx = db.transaction(() => {

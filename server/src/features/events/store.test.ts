@@ -36,7 +36,7 @@ describe("events repo", () => {
       description: "",
       category: "Other",
       location: { label: "HQ", lat: 1, lng: 2 },
-      attendeeUserIds: [a1.id, a2.id, a1.id], // dup ignored
+      attendeeUserIds: [a1.id, a2.id, a1.id],
     });
     expect(ev.attendeeCount).toBe(2);
     expect(ev.hostName).toBe("Host");

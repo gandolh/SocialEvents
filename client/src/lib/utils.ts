@@ -10,12 +10,10 @@ export function formatDateTime(iso: string): string {
   return dtFormat.format(new Date(iso));
 }
 
-/** "8:30 PM". */
 export function formatTime(iso: string): string {
   return timeFormat.format(new Date(iso));
 }
 
-/** "Nov 19". */
 export function formatShortDate(iso: string): string {
   return shortDateFormat.format(new Date(iso));
 }
@@ -24,7 +22,6 @@ export function formatDate(iso: string): string {
   return dateFormat.format(new Date(iso));
 }
 
-/** Tailwind classes for a category chip: an opaque tint, the category's own text and a 1 px edge in the same colour. */
 export function categoryChipClasses(category: string): string {
   switch (category) {
     case "Game night":

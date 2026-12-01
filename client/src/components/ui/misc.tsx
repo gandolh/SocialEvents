@@ -4,7 +4,6 @@ import { IoStar, IoStarOutline } from "react-icons/io5";
 import { cn } from "../../lib/cn.js";
 import { categoryChipClasses } from "../../lib/utils.js";
 
-/** An island: an opaque raised surface with a 1 px edge, over the flat desktop. */
 export function Card({
   children,
   className,
@@ -31,7 +30,6 @@ export function CategoryChip({ category, className }: { category: string; classN
   );
 }
 
-/** The person's initials on the gloss. Fills its parent unless a `size` in px is given. */
 export function Avatar({ name, size }: { name: string; size?: number }) {
   const initials = name
     .split(" ")
@@ -49,7 +47,6 @@ export function Avatar({ name, size }: { name: string; size?: number }) {
   );
 }
 
-/** A still block where content is loading: no spinner and no shimmer. */
 export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden="true" className={cn("rounded-md bg-surface-container-high", className)} />;
 }
@@ -67,7 +64,6 @@ export function StarRating({
   onRate?: (rating: number) => void;
   readOnly?: boolean;
   size?: number;
-  /** Names the row of stars for a screen reader. */
   label?: string;
 }) {
   const [hover, setHover] = useState(0);

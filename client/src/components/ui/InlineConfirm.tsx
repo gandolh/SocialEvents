@@ -1,21 +1,12 @@
 import { useEffect, useRef, useState, type ReactElement } from "react";
 
 interface InlineConfirmProps {
-  /** Draws the control that starts the question. Call `ask` from its click. */
   trigger: (ask: () => void) => ReactElement;
-  /** The question, drawn in place of the trigger: "Delete?". */
   question: string;
-  /** Names the Yes button for a screen reader: `Yes, delete "Design"`. */
   yesLabel: string;
-  /** What runs on Yes. While it runs Yes is disabled; a rejection puts a short message in place. */
   onConfirm: () => Promise<unknown>;
 }
 
-/**
- * An in-place Yes / No for a destructive action (base-ui rule 11, Q58): the trigger turns into
- * "Delete? Yes No", with focus on No. No or Esc puts the trigger back and focus with it. The
- * region is `aria-live`, so a screen reader hears the question.
- */
 export function InlineConfirm({ trigger, question, yesLabel, onConfirm }: InlineConfirmProps) {
   const [asking, setAsking] = useState(false);
   const [pending, setPending] = useState(false);

@@ -5,14 +5,12 @@ import { forbidden, notFound } from "../../lib/http-error.js";
 import { currentUser, type Auth } from "../../plugins/auth/index.js";
 import type { NotificationsStore } from "./store.js";
 
-/** What this feature takes from the app's context. */
 export interface NotificationsOptions {
   notifications: NotificationsStore;
   auth: Auth;
 }
 
 export const notificationRoutes: FastifyPluginAsyncZod<NotificationsOptions> = async (app, { notifications, auth }) => {
-  // Every route here needs a session, checked before the request is validated.
   app.addHook("preValidation", auth.requireAuth);
 
   app.get("/api/notifications", { schema: { response: { 200: notificationListResponseSchema } } }, (request) => {

@@ -2,7 +2,6 @@ import type { Weather } from "@socialevents/shared";
 import type { Config } from "../../config.js";
 
 const TTL_MS = 24 * 60 * 60 * 1000;
-/** The provider gets this long; a slow answer falls back to the mock like any other failure. */
 export const FETCH_TIMEOUT_MS = 5000;
 
 interface CacheEntry {
@@ -10,7 +9,6 @@ interface CacheEntry {
   timestamp: number;
 }
 function cacheKey(lat: number, lng: number): string {
-  // Round to ~1km to share cache between nearby points.
   return `${lat.toFixed(2)},${lng.toFixed(2)}`;
 }
 
@@ -22,7 +20,6 @@ function mockWeather(lat: number, lng: number): Weather {
     { description: "Light rain", icon: "🌦️" },
     { description: "Clear", icon: "🌤️" },
   ];
-  // Deterministic pick from coordinates so the same place is stable.
   const idx = Math.abs(Math.round(lat + lng)) % conditions.length;
   const pick = conditions[idx];
   if (!pick) throw new Error("no weather conditions");
@@ -34,8 +31,6 @@ async function fetchReal(apiKey: string, lat: number, lng: number, timeoutMs: nu
     access_key: apiKey,
     query: `${lat},${lng}`,
   });
-  // Plain HTTP on purpose: Weatherstack's free plan has no HTTPS (it is a paid-plan feature), so https://
-  // would fail. Moving to a paid plan is the only way to encrypt the key in transit; then change this scheme.
   const res = await fetch(`http://api.weatherstack.com/current?${params}`, {
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -50,7 +45,6 @@ async function fetchReal(apiKey: string, lat: number, lng: number, timeoutMs: nu
   };
 }
 
-/** The weather lookup, with a 24-hour cache. Live with an API key, a deterministic mock without. */
 export function createWeather(settings: Config["weather"], options: { timeoutMs?: number } = {}) {
   const timeoutMs = options.timeoutMs ?? FETCH_TIMEOUT_MS;
   const useReal = Boolean(settings.apiKey);
@@ -69,7 +63,7 @@ export function createWeather(settings: Config["weather"], options: { timeoutMs?
       try {
         data = await fetchReal(apiKey, lat, lng, timeoutMs);
       } catch {
-        data = mockWeather(lat, lng); // graceful fallback on provider error
+        data = mockWeather(lat, lng);
       }
     } else {
       data = mockWeather(lat, lng);

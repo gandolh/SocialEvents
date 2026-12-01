@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { idSchema, emailSchema, userRoleSchema, isoDateTimeSchema } from "./common.js";
 
-/** Public user shape (never includes password hash). */
 export const userSchema = z.object({
   id: idSchema,
   name: z.string().min(1).max(120),
@@ -30,6 +29,5 @@ export const assignDepartmentSchema = z.object({
 });
 export type AssignDepartmentInput = z.infer<typeof assignDepartmentSchema>;
 
-/** `GET /api/users`. */
 export const userListResponseSchema = z.object({ users: z.array(userSchema) });
 export type UserListResponse = z.infer<typeof userListResponseSchema>;

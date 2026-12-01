@@ -43,11 +43,9 @@ describe("ratings aggregation", () => {
     expect(res.aggregate.average).toBe(3);
     expect(res.aggregate.count).toBe(2);
     expect(res.myRating).toBe(2);
-    // upsert: r2 changes to 5 -> avg (4+5)/2 = 4.5
     const res2 = ratings.event.set(ev.id, r2.id, 5);
     expect(res2.aggregate.average).toBe(4.5);
     expect(res2.aggregate.count).toBe(2);
-    // remove
     const res3 = ratings.event.remove(ev.id, r2.id);
     expect(res3.aggregate.count).toBe(1);
     expect(res3.myRating).toBeNull();

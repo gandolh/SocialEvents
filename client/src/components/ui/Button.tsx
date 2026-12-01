@@ -10,7 +10,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
-/** The solid gloss is for the one action per screen; every other button is an outlined surface. */
 const variants: Record<Variant, string> = {
   primary: "aero-gloss text-on-primary hover:brightness-110",
   secondary: "border border-outline bg-surface-bright text-on-surface hover:bg-surface-container-high",

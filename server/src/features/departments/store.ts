@@ -35,13 +35,11 @@ export function createDepartmentsStore(db: Db) {
       return rows.map(toDepartment);
     },
 
-    /** Delete; FK ON DELETE SET NULL moves members to no-department. */
     remove(id: string): boolean {
       const res = db.prepare("DELETE FROM departments WHERE id = ?").run(id);
       return res.changes > 0;
     },
 
-    /** All distinct user ids belonging to the given departments. */
     memberIds(departmentIds: string[]): string[] {
       if (departmentIds.length === 0) return [];
       const placeholders = departmentIds.map(() => "?").join(",");

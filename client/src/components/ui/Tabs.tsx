@@ -4,10 +4,8 @@ import { cn } from "../../lib/cn.js";
 
 type WithClass<P> = Omit<P, "className"> & { className?: string };
 
-/** Switches between panels of content. The root draws nothing of its own. */
 export const Tabs = BaseTabs.Root;
 
-/** The row of tabs. Arrow keys choose (activateOnFocus), since nothing is saved by trying one. */
 export function TabsList({ className, ...props }: WithClass<ComponentProps<typeof BaseTabs.List>>) {
   return (
     <BaseTabs.List

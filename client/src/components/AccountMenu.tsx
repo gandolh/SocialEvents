@@ -2,7 +2,6 @@ import { useMe, useLogout } from "../api/hooks.js";
 import { Avatar } from "./ui/index.js";
 import { Menu, MenuItem } from "./ui/Menu.js";
 
-/** The avatar button and its menu. "Profile & settings" is the caller's dialog, so it outlives the menu. */
 export function AccountMenu({ onOpenProfile }: { onOpenProfile: () => void }) {
   const { data: me } = useMe();
   const logout = useLogout();

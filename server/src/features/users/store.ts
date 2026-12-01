@@ -58,7 +58,6 @@ export function createUsersStore(db: Db) {
       return row ? toUser(row) : null;
     },
 
-    /** Includes password_hash — for auth only. */
     findByEmailWithHash(email: string): (User & { passwordHash: string }) | null {
       const row = db.prepare("SELECT * FROM users WHERE email = ?").get(email.toLowerCase()) as UserRow | undefined;
       if (!row) return null;

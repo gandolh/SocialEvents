@@ -3,11 +3,6 @@ import { join } from "node:path";
 import type { Page } from "@playwright/test";
 import { expect, open, test, type Theme } from "../fixtures.js";
 
-/**
- * Screenshots of every screen, for the comparison with the board's comps. They are written only when
- * SHOTS_DIR is set, so a plain run skips them: `SHOTS_DIR=<dir> npm run e2e -- tests/shots`.
- * Names: <screen>-<theme>-<width>.png.
- */
 const dir = process.env["SHOTS_DIR"];
 const WIDTHS = [
   [1280, 800],
@@ -19,13 +14,9 @@ const THEMES: Theme[] = ["light", "dark"];
 interface Screen {
   name: string;
   path: string;
-  /** Shot at 390 only (the comps draw it there). */
   only390?: boolean;
-  /** Holds the session request so the loading screen stays up. */
   stall?: boolean;
-  /** Which seed user is signed in (alex when unset; "none" is signed out). */
   user?: string;
-  /** Opens a dialog or menu, or waits for the page to settle, before the shot. */
   prepare?: (page: Page, phone: boolean) => Promise<void>;
 }
 

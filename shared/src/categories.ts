@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-/** Event categories. Canonical list — colors map to the design palette
- *  (see corpus/wiki/design-system.md). `key` is the design-token color slug. */
 export const EVENT_CATEGORIES = [
   { name: "Game night", colorKey: "game-night" },
   { name: "Holiday", colorKey: "holiday" },
@@ -16,7 +14,6 @@ export type EventCategory = z.infer<typeof eventCategorySchema>;
 
 export const DEFAULT_CATEGORY: EventCategory = "Other";
 
-/** Map a category name to its design-token color slug (cat-<slug>). */
 export function categoryColorKey(name: string): string {
   return EVENT_CATEGORIES.find((c) => c.name === name)?.colorKey ?? "other";
 }

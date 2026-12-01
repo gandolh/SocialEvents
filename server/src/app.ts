@@ -19,25 +19,16 @@ import { createAuth } from "./plugins/auth/index.js";
 import { clientStatic } from "./plugins/client-static.js";
 import { errors, jsonNotFound, setRateLimitedNotFound } from "./plugins/errors.js";
 
-/** Fastify's options that belong to the process: `server.ts` sets them, a test leaves them out. */
 type ServerOptions = Pick<FastifyServerOptions, "logger" | "trustProxy" | "connectionTimeout" | "requestTimeout">;
 
 export interface BuildAppOptions {
   server?: ServerOptions;
-  /** The built client's folder: given, the app serves it and answers an unknown non-API path with `index.html`. */
   clientDist?: string;
-  /** An open, migrated database to use instead of opening `config.databasePath`. The app closes it. */
   db?: Db;
 }
 
-/**
- * The app, ready to listen and not listening. Registration order is the architecture: the error handler, the
- * external plugins, then the features, each handed what it needs as plugin options. Closing the app closes the
- * database.
- */
 export async function buildApp(config: Config, options: BuildAppOptions = {}): Promise<FastifyInstance> {
   const app = Fastify(options.server);
-  // Zod checks every request and encodes every reply, in every plugin registered below.
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
 
@@ -48,10 +39,8 @@ export async function buildApp(config: Config, options: BuildAppOptions = {}): P
     db.close();
   });
 
-  // The error handler goes first, so every route and plugin below answers through it.
   await app.register(errors);
 
-  // External plugins.
   await app.register(helmet, { contentSecurityPolicy: false });
   await app.register(cookie);
   if (config.clientOrigin) {
@@ -62,7 +51,6 @@ export async function buildApp(config: Config, options: BuildAppOptions = {}): P
   }
   await app.register(rateLimit, { global: false });
 
-  // What the features are handed, built once. Stores take the database; nothing else reaches for it.
   const users = createUsersStore(db);
   const departments = createDepartmentsStore(db);
   const events = createEventsStore(db);
@@ -84,7 +72,6 @@ export async function buildApp(config: Config, options: BuildAppOptions = {}): P
     userExists: (id: string) => users.findById(id) !== null,
   };
 
-  // The features, each encapsulated: its hooks stay inside it.
   await app.register(healthRoutes);
   await app.register(authRoutes, context);
   await app.register(userRoutes, context);
@@ -94,7 +81,6 @@ export async function buildApp(config: Config, options: BuildAppOptions = {}): P
   await app.register(notificationRoutes, context);
   await app.register(integrationRoutes, context);
 
-  // Last: the client's files when a build is present, and the one 404 handler either way.
   if (options.clientDist) await app.register(clientStatic, { root: options.clientDist });
   else setRateLimitedNotFound(app, jsonNotFound);
 

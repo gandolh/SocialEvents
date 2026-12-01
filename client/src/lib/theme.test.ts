@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const KEY = "socialevents-theme";
 
-/** A fresh copy of the store, as a page load would build it, with the system's colour scheme faked. */
 async function load(options: { stored?: string; throws?: boolean; dark?: boolean } = {}) {
   vi.resetModules();
   localStorage.clear();

@@ -17,11 +17,6 @@ const places = [
   { to: "/admin", label: "Admin", icon: IoShieldCheckmarkOutline, adminOnly: true },
 ] as const;
 
-/**
- * The frame: a glass top bar with the places as tabs, and on a phone a glass bottom bar with the places and
- * Create Event. Month | Day sits in the month's head on a desktop, and in the top bar on a phone, on Calendar
- * only. The page scrolls under the bars; nothing floats.
- */
 export function Shell({ children }: { children: React.ReactNode }) {
   const { data: me } = useMe();
   const [createOpen, setCreateOpen] = useState(false);

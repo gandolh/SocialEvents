@@ -1,11 +1,6 @@
 import { join } from "node:path";
 import { request, type APIRequestContext } from "@playwright/test";
 
-/**
- * Before the specs: sign the seed's made-up users in (their cookies go to `.output/<name>.json`) and add
- * the fixture month. The events are the ones the board's comps draw for November 2026, hosted and invited
- * through the app's own API, so nothing here edits the seed. A second run finds them and adds nothing.
- */
 const PASSWORD = "password123";
 const USERS = ["admin", "alex", "dana", "max", "sam"] as const;
 
@@ -75,7 +70,6 @@ async function signIn(baseURL: string, user: (typeof USERS)[number]): Promise<AP
   return api;
 }
 
-// Playwright loads a global setup by its default export.
 // eslint-disable-next-line import-x/no-default-export
 export default async function globalSetup(config: { projects: { use: { baseURL?: string } }[] }): Promise<void> {
   const baseURL = config.projects[0]?.use.baseURL;
@@ -105,7 +99,6 @@ export default async function globalSetup(config: { projects: { use: { baseURL?:
     });
     if (!res.ok()) throw new Error(`could not create ${e.name}: ${res.status()}`);
     if (e.name === "Pub Quiz Night") {
-      // The comp shows the host rated 4.0 by one person.
       await apis.dana.put(`/api/users/${idOf("admin")}/rating`, { data: { rating: 4 } });
     }
   }

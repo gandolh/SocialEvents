@@ -4,22 +4,17 @@ import { notFound } from "../../lib/http-error.js";
 import { currentUser, type Auth } from "../../plugins/auth/index.js";
 import type { RatingsStore } from "./store.js";
 
-/** What this feature takes from the app's context. The two lookups keep it from importing the events or users features. */
 export interface RatingsOptions {
   ratings: RatingsStore;
   auth: Auth;
-  /** Whether an event with this id exists. */
   eventExists: (id: string) => boolean;
-  /** Whether a user with this id exists. */
   userExists: (id: string) => boolean;
 }
 
-/** Event ratings (`/events/:id/rating`) and host ratings (`/users/:id/rating`): the same three routes on two tables. */
 export const ratingRoutes: FastifyPluginAsyncZod<RatingsOptions> = async (
   app,
   { ratings, auth, eventExists, userExists },
 ) => {
-  // Every route here needs a session, checked before the request is validated.
   app.addHook("preValidation", auth.requireAuth);
 
   const subjects = [

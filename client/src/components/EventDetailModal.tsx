@@ -16,7 +16,6 @@ import { MapView } from "./MapView.js";
 import { RsvpButtons } from "./RsvpButtons.js";
 import { formatDateTime } from "../lib/utils.js";
 
-/** The event's detail: a dialog on a desktop, a bottom sheet on a phone. */
 export function EventDetailModal({ eventId, onClose }: { eventId: string; onClose: () => void }) {
   const { data: event, isLoading, isError, refetch } = useEvent(eventId);
   const { data: me } = useMe();

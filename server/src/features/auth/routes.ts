@@ -8,7 +8,6 @@ import type { Mailer } from "../notifications/index.js";
 import type { UsersStore } from "../users/index.js";
 import { createAuthService } from "./service.js";
 
-/** What this feature takes from the app's context. */
 export interface AuthOptions {
   users: UsersStore;
   mailer: Mailer;
@@ -18,7 +17,6 @@ export interface AuthOptions {
 export const authRoutes: FastifyPluginAsyncZod<AuthOptions> = async (app, { users, mailer, auth }) => {
   const service = createAuthService({ users, mailer });
 
-  // Stricter rate limit on the auth endpoints, inside this feature only.
   await app.register(rateLimit, {
     max: 20,
     timeWindow: "1 minute",

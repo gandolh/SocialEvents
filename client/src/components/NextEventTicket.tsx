@@ -7,7 +7,6 @@ import { formatShortDate, formatTime } from "../lib/utils.js";
 import { RsvpButtons } from "./RsvpButtons.js";
 import { CategoryChip, Skeleton } from "./ui/index.js";
 
-/** The date tile: the weekday over the day of the month. */
 export function DateTile({ iso, className }: { iso: string; className?: string }) {
   const date = new Date(iso);
   return (
@@ -23,12 +22,6 @@ export function DateTile({ iso, className }: { iso: string; className?: string }
   );
 }
 
-/**
- * The ticket: tonight's event, or the next one with its date, as one row over the month: the date tile, the
- * title and when, the category, the place, the host and who is coming, then Join and Can't make it. The
- * answers go through the dialog's own calls, only for an invited person who isn't the host or an admin.
- * With no upcoming event there is no ticket.
- */
 export function NextEventTicket({ onOpen }: { onOpen: (id: string) => void }) {
   const [now] = useState(() => new Date().toISOString());
   const { data: me } = useMe();

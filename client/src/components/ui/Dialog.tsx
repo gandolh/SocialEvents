@@ -3,7 +3,6 @@ import { useRef, type ReactNode } from "react";
 import { IoClose } from "react-icons/io5";
 import { cn } from "../../lib/cn.js";
 
-/** md: 448 px; lg: 640 px (the detail); xl: 680 px (the create form). On a phone every dialog fills the screen. */
 const SIZES = { md: "md:max-w-md", lg: "md:max-w-160", xl: "md:max-w-170" } as const;
 
 const FOCUSABLE =
@@ -16,16 +15,9 @@ interface DialogProps {
   children: ReactNode;
   footer?: ReactNode;
   size?: keyof typeof SIZES;
-  /** false makes an outside press do nothing: a dialog that holds a form must not lose what was typed. */
   dismissOnBackdrop?: boolean;
 }
 
-/**
- * A modal dialog (base-ui rule 12). Focus stays inside, the page behind is inert, and focus goes
- * back where it was on close. Esc and the X close it; an outside press does too, unless
- * `dismissOnBackdrop` is false. On open, focus goes to the first [data-autofocus] inside, else the
- * body's first field or button, else the footer's first button: never the X.
- */
 export function Dialog({ open, onClose, title, children, footer, size = "md", dismissOnBackdrop = true }: DialogProps) {
   const popupRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -35,7 +27,6 @@ export function Dialog({ open, onClose, title, children, footer, size = "md", di
       open={open}
       disablePointerDismissal={!dismissOnBackdrop}
       onOpenChange={(next, details) => {
-        // The Escape guard: an Esc that a control inside already used isn't the dialog's.
         if (!next && details.reason === "escape-key" && details.event.defaultPrevented) return;
         if (!next) onClose();
       }}

@@ -10,7 +10,6 @@ import { conflict, notFound } from "../../lib/http-error.js";
 import type { Auth } from "../../plugins/auth/index.js";
 import type { DepartmentsStore } from "./store.js";
 
-/** What this feature takes from the app's context. */
 export interface DepartmentsOptions {
   departments: DepartmentsStore;
   auth: Auth;

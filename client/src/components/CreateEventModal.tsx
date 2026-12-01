@@ -116,7 +116,6 @@ export function CreateEventModal({ open, onClose }: { open: boolean; onClose: ()
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        {/* Attendees */}
         <div className="flex flex-col gap-1.5">
           <span className="text-small font-semibold text-on-surface-variant">Invite</span>
           <Tabs value={tab} onValueChange={setTab}>

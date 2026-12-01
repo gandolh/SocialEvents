@@ -1,14 +1,13 @@
 export interface DayCell {
   date: Date;
   inMonth: boolean;
-  iso: string; // YYYY-MM-DD
+  iso: string;
 }
 
 function toIsoDate(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** 6-week grid (42 cells) starting on Sunday for the month containing `ref`. */
 export function monthGrid(ref: Date): DayCell[] {
   const first = new Date(ref.getFullYear(), ref.getMonth(), 1);
   const start = new Date(first);

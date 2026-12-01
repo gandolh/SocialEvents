@@ -1,4 +1,3 @@
-/** Every floating panel: a menu or a popover. */
 export const panel =
   "origin-(--transform-origin) rounded-lg border border-outline bg-surface-bright text-on-surface shadow-dialog outline-none " +
   "motion-safe:transition-[opacity,scale] motion-safe:duration-100 " +

@@ -10,7 +10,6 @@ export interface AuthClaims {
 
 const EXPIRES_IN = "7d";
 
-/** Signs and verifies session tokens with one secret. */
 export function createTokens(secret: string) {
   return {
     sign(claims: AuthClaims): string {

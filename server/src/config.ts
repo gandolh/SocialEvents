@@ -5,7 +5,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** The server's `.env`: beside `package.json`, found from this file (`src/` and `dist/` sit at the same depth). */
 const ENV_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.env");
 
 const envSchema = z.object({
@@ -14,7 +13,6 @@ const envSchema = z.object({
   DATABASE_PATH: z.string().default("./data/socialevents.sqlite"),
   CLIENT_ORIGIN: z.string().optional(),
   JWT_SECRET: z.string().optional(),
-  /** `true` when a reverse proxy sits in front, so `request.ip` is the client and not the proxy. */
   TRUST_PROXY: z.preprocess(
     (value) => (value === "" ? undefined : value),
     z
@@ -30,7 +28,6 @@ const envSchema = z.object({
   SMTP_FROM: z.string().default("SocialEvents <no-reply@socialevents.local>"),
 });
 
-/** The server's settings, parsed once at start. No other file reads the environment. */
 export interface Config {
   nodeEnv: "development" | "production" | "test";
   isProd: boolean;
@@ -59,14 +56,12 @@ function resolveJwtSecret(parsed: z.infer<typeof envSchema>): string {
   return ephemeral;
 }
 
-/** Reads `server/.env` into the environment when it exists, keeping any variable already set. Returns the path used. */
 export function loadEnvFile(file: string = ENV_FILE): string | undefined {
   if (!fs.existsSync(file)) return undefined;
   dotenv.config({ path: file, quiet: true });
   return file;
 }
 
-/** Parses the settings. A bad value throws, naming it; a missing file is normal (every key is optional). */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const parsed = envSchema.parse(env);
   return {

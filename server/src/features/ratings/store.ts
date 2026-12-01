@@ -40,7 +40,6 @@ function build(db: Db, t: RatingTable) {
   return store;
 }
 
-/** The two rating tables, each with the same four operations. */
 export function createRatingsStore(db: Db) {
   return {
     event: build(db, { table: "event_ratings", subjectCol: "event_id" }),

@@ -8,17 +8,11 @@ const FOCUSABLE =
 interface SheetDrawerProps {
   open: boolean;
   onClose: () => void;
-  /** The sheet's title, drawn in its glass title bar. */
   title: string;
   children: ReactNode;
   footer?: ReactNode;
 }
 
-/**
- * The phone's bottom sheet (base-ui rule 15), carrying an event's detail: a grab bar and a swipe down
- * close it, and so do the X, a tap outside and Esc. Focus goes to the first [data-autofocus] inside, else the
- * body's first field or button, else the footer's first button; on close it returns to what opened it.
- */
 export function SheetDrawer({ open, onClose, title, children, footer }: SheetDrawerProps) {
   const popupRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -28,7 +22,6 @@ export function SheetDrawer({ open, onClose, title, children, footer }: SheetDra
       open={open}
       swipeDirection="down"
       onOpenChange={(next, details) => {
-        // The Escape guard: an Esc that a control inside already used isn't the sheet's.
         if (!next && details.reason === "escape-key" && details.event.defaultPrevented) return;
         if (!next) onClose();
       }}
