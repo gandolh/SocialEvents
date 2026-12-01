@@ -1,5 +1,7 @@
 # Task 20: Find the AI tells in SocialEvents' UI text
 
+**Superseded 2026-12-01, before any work:** the owner dropped it from the unslop run.
+
 **Depends on:** nothing.
 
 **Builder:** Sonnet. It reads strings and sorts them against a fixed list; the taste calls go to the owner.
