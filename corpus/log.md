@@ -131,3 +131,7 @@ The estate redesign board is a private canvas, so `design/estate-redesign/` now 
 The owner's grill of open questions closed both entries on open-questions.md: events get no cover image (the owner's
 call; the approved 2026-11-13 redesign has none), and bcrypt 6.0.0 stays, since it ships prebuilt binaries for the
 deploy platform (a technical call).
+
+## [2026-12-01] brief | Task 20: Find the AI tells in SocialEvents' UI text
+
+Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief per project with an interface. It reads the UI text against the unslop skill's patterns, presents the findings in `wiki/ui-text.md`, and puts the proposed changes in a todo for the owner's go. No code changes. See [briefs/todo/20-find-the-ai-tells-in-the-ui-text.md](briefs/todo/20-find-the-ai-tells-in-the-ui-text.md).
