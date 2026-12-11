@@ -44,5 +44,10 @@
   },
   "engines": {
     "node": ">=20.11.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "bcrypt": false,
+    "esbuild": false
   }
 }
