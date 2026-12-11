@@ -139,3 +139,7 @@ Filed from the owner's ask of 2026-12-01 to unslop the UIs, one research brief p
 ## [2026-12-01] brief | Task 20 superseded
 
 The owner dropped it from the unslop run the same day, before any work. See [briefs/superseded/20-find-the-ai-tells-in-the-ui-text.md](briefs/superseded/20-find-the-ai-tells-in-the-ui-text.md).
+
+## [2026-12-11] done | Task 21: dependency install scripts run only when approved
+
+a00b35f. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: approved `better-sqlite3@12.11.1`; denied `bcrypt`, `esbuild`. See [the brief](briefs/done/21-house-style-1-7-0-install-scripts-run-only-when-approved.md).
