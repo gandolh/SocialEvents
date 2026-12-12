@@ -22,7 +22,7 @@ In the running API only `minimatch` is affected, and it never gets a pattern fro
 |---|---|---|
 | root | 13 (1 critical, 1 high, 11 moderate) | 0 |
 
-The After column was tested on a copy of each lockfile only. No install, test or image build has run with the new versions yet; that is this brief's job.
+The After column was tested on a copy of each lockfile. On 2026-12-12 that lockfile also went through an install, the typecheck, the tests and a build in a container on Node 26.15.0; Task 23 has the result. No lint, no image build and no run on Node 24 yet; that is this brief's job.
 
 | Package | Now | To | Where | Why |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ These follow inside the ranges the lockfile already allows: `cross-spawn` 7.1.2,
 
 All settled. None is open.
 
+- **Node 26 comes next, in Task 23.** This one still runs on Node 24.
 - **If one new version breaks something a small change can't fix, leave that one at its old version**, finish the rest, and say so in the outcome and in a todo. Nothing here is worth a rewrite.
 - **Never `npm audit fix --force`.** What it offers here are downgrades.
 
