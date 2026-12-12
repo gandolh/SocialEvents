@@ -143,3 +143,7 @@ The owner dropped it from the unslop run the same day, before any work. See [bri
 ## [2026-12-11] done | Task 21: dependency install scripts run only when approved
 
 a00b35f. house-style 1.7.0: `npm ci` fails on an install script `package.json` has not reviewed. root: approved `better-sqlite3@12.11.1`; denied `bcrypt`, `esbuild`. See [the brief](briefs/done/21-house-style-1-7-0-install-scripts-run-only-when-approved.md).
+
+## [2026-12-12] todo | Task 22 filed: security updates: Vite, Vitest and SQLite
+
+The owner asked for an audit of every dependency, not only npm's, with upgrades where there is a known fault, the end of support or a fix we need. `npm audit` reports 13 findings here, all in the dev server, the test runner and the lint tools except one small one in the API. [Task 22](briefs/todo/22-security-updates-vite-vitest-and-sqlite.md) has the versions, the reasons and the checks. The new versions were only resolved in a copy of the lockfile; nothing was installed or changed here.

@@ -16,7 +16,7 @@ The front door. What lives where.
 - [decisions](wiki/decisions.md): The locked tech and design choices, including the pinned versions, with the reason for each; the visual decisions reopened and changed on 2026-11-13 (brief 18) keep their old lines as history
 - [design-system](wiki/design-system.md): The applied design, "The open invitation" (the ticket over the month, glass only on the bars, Lexend and Figtree, a light and a dark theme), with the Stitch source it replaced kept below
 - [integrations](wiki/integrations.md): Weather, maps and email: the real service each one uses with a key, and its stand-in without one
-- [open-questions](wiki/open-questions.md): The design questions that are still open, such as event cover images
+- [open-questions](wiki/open-questions.md): The design questions that are still open (none since 2026-11-28: no cover images, bcrypt kept)
 - [overview](wiki/overview.md): What SocialEvents is, who uses it, where it came from and the top-level layout
 - [status](wiki/status.md): A dated snapshot of where the project stands: v1 built, then Base UI, the server structure and (2026-11-13) the "open invitation" redesign; what was checked and what could come next
 <!-- catalog:end -->
